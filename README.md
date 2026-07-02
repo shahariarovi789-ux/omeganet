@@ -68,3 +68,11 @@ Downloads the binary MNIST dataset from Google Cloud Storage mirrors, decodes th
 python train_mnist.py
 ```
 *Trains on 6,000 images and validates test set, reaching >90% validation accuracy in just a few epochs!*
+
+---
+
+## ⚠️ Limitations & Production Roadmap
+
+* **No Autograd (Dynamic Computational Graph)**: Backpropagation is calculated using manually defined derivatives inside each module's `backward()` pass. A production framework would construct a dynamic computational graph (similar to PyTorch Autograd) to record operations and automatically perform differentiation.
+* **Numerical Stability**: Basic activation functions (Sigmoid, Softmax) are susceptible to division-by-zero or exponential overflow under large parameters. Production systems require numerically stable operations (such as safe Softmax using maximum-subtraction offsets) to guarantee numerical bounds.
+* **Batching & Scaling**: The matrix equations are suited for single-batch datasets but lack structured data loaders, multi-threaded batch shuffling, and GPU acceleration (CUDA).
